@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ikonex Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="login-body">
+
+  <div class="login-container">
+
+    <h1>IKONEX SYSTEM</h1>
+    <p>Student Management System Login</p>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+
+  </div>
+
+  <script>
+    const API = "http://localhost:5000/api";
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+      })
+      .then(res => res.json())
+      .then(data => {
+
+        if (data.success) {
+          // store user session (simple frontend session)
+          localStorage.setItem("user", JSON.stringify(data.user));
+
+          // redirect to dashboard
+          window.location.href = "index.html";
+        } else {
+          document.getElementById("msg").innerText = data.message;
+          document.getElementById("msg").style.color = "red";
+        }
+
+      })
+      .catch(err => {
+        console.error("Login error:", err);
+        document.getElementById("msg").innerText = "Server error";
+      });
+    }
+  </script>
+
+</body>
+</html>

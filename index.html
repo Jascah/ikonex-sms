@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ikonex Student System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>IKONEX SMS</h2>
+
+    <a href="#dashboard">Dashboard</a>
+    <a href="#streams">Class Streams</a>
+    <a href="#students">Students</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#scores">Scores</a>
+    <a href="#results">Results</a>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <h1>Dashboard Overview</h1>
+<!-- DASHBOARD STATS -->
+<div class="stats">
+
+  <div class="card stat">
+    <h2 id="studentsCount">0</h2>
+    <p>Students</p>
+  </div>
+
+  <div class="card stat">
+    <h2 id="subjectsCount">0</h2>
+    <p>Subjects</p>
+  </div>
+
+  <div class="card stat">
+    <h2 id="streamsCount">0</h2>
+    <p>Streams</p>
+  </div>
+
+  <div class="card stat">
+    <h2 id="scoresCount">0</h2>
+    <p>Scores</p>
+  </div>
+
+</div>
+
+    <!-- CLASS STREAMS -->
+    <div class="card" id="streams">
+      <h2>Class Streams</h2>
+
+      <input id="stream_name" placeholder="e.g Form 1A">
+      <button onclick="addStream()">Add Stream</button>
+
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th></tr>
+        </thead>
+        <tbody id="streamsTable"></tbody>
+      </table>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="card" id="students">
+      <h2>Students</h2>
+
+      <input id="admission_no" placeholder="Admission No">
+      <input id="first_name" placeholder="First Name">
+      <input id="last_name" placeholder="Last Name">
+
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <select id="class_stream_id"></select>
+
+      <button onclick="addStudent()">Add Student</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Class</th>
+          </tr>
+        </thead>
+        <tbody id="studentsTable"></tbody>
+      </table>
+    </div>
+
+    <!-- SUBJECTS -->
+    <div class="card" id="subjects">
+      <h2>Subjects</h2>
+
+      <input id="subject_name" placeholder="Subject Name">
+      <button onclick="addSubject()">Add Subject</button>
+    </div>
+
+    <!-- SCORES -->
+    <div class="card" id="scores">
+      <h2>Scores</h2>
+
+      <select id="student_id"></select>
+      <select id="subject_id"></select>
+
+      <input id="exam_score" placeholder="Exam Score">
+      <input id="cat_score" placeholder="CAT Score">
+
+      <button onclick="addScore()">Save Score</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="scoresTable"></tbody>
+      </table>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card" id="results">
+      <h2>Results</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Total</th>
+            <th>Average</th>
+            <th>Grade</th>
+            <th>Position</th>
+          </tr>
+        </thead>
+        <tbody id="resultsTable"></tbody>
+      </table>
+
+      <button onclick="downloadClassPDF()">Download Report</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
